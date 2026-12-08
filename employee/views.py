@@ -156,7 +156,6 @@ class Dashboard(View):
                 'hour': f'{hour:02d}.00',
                 'cells': cells
             })
-
         context = {
             'upcoming_birthdays': upcoming_birthdays,
             'recent_employees': recent_employees,
@@ -171,7 +170,6 @@ class Dashboard(View):
         }
 
         return render(request, 'dashboard.html', context)
-
 
 class AddEmployee(View):
 
