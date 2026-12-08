@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.add-employee-page {
+    padding: 5px;
+}
+.employee-form-card {
+ background: linear-gradient(135deg, #fff0e8, #ffe0d5, #fff7f2);
+    border: 1px solid #f8ddd3;
+    border-top: 4px solid #f45f49;
+    border-radius: 20px;
+    box-shadow: 0 6px 25px rgba(224, 112, 83, 0.10);
+}
+.form-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.form-section-heading h4 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #38302e;
+    margin-bottom: 5px;
+}
+.form-section-heading p {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.section-icon {
+    height: 42px;
+    width: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffebe4;
+    color: #f45f49;
+    border-radius: 12px;
+    font-size: 21px;
+}
+.employee-form-card .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #514642;
+    margin-bottom: 8px;
+}
+.employee-form-card .form-control,
+.employee-form-card .form-select {
+    background-color: #fffdfc;
+    border: 1px solid #f2c8bb;
+    border-radius: 10px;
+    padding: 11px 13px;
+    color: #444;
+    transition: 0.3s ease;
+}
+
+.employee-form-card .form-control:focus,
+.employee-form-card .form-select:focus {
+    background-color: #fff;
+    border-color: #f45f49;
+    box-shadow: 0 0 0 3px rgba(244, 95, 73, 0.12);
+}
+.employee-photo-card {
+    height: 100%;
+    min-height: 220px;
+    padding: 22px 15px;
+    border: 1.5px dashed #f3aa98;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #fff5f0, #ffe9e1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.employee-photo-card:hover {
+    border-color: #f45f49;
+    background: #fff0e9;
+}
+.photo-camera {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    background: #ffd1c3;
+    color: #e85d45;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.employee-photo-card h6 {
+    color: #39302e;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.employee-photo-card p{
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+.employee-photo-card small {
+    color: #b18a7e;
+    font-size: 11px;
+}
+.login-section {
+    background: linear-gradient(135deg, rgb(214, 255, 214,0.3),rgb(220, 240, 220,0.3));
+    border: 1px solid green;
+    border-radius: 16px;
+    padding: 22px;
+}
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #f5e1da;
+}
+.btn-cancel {
+    background:#fff0eb;
+    color: #e85d45;
+    border: 1px solid #f4c8bb;
+    border-radius: 10px;
+    padding: 10px 22px;
+}
+.btn-cancel:hover {
+    background: #ffe0d6;
+    color: #d94e3b;
+}
+.btn-save {
+    background: linear-gradient(135deg, #f45f49, #ed7658);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    box-shadow: 0 4px 12px rgba(244, 95, 73, 0.20);
+    transition: 0.3s ease;
+}
+
+.btn-save:hover {
+    background: #df4e3b;
+    color: white;
+    transform: translateY(-2px);
+}
+.high-box{
+    background-color: hsl(13, 92%, 77%,0.3) !important;
+    color: red;
+     padding:5px 30px;
+}
+.pending-box{
+    background-color:hsl(39, 100%, 50%,0.3) !important;
+    color: orange;
+     padding:5px 30px;
+}
+.progress-box{
+    background-color: hsl(197, 71%, 73%,0.3) !important;
+    color: skyblue;
+     padding:5px 30px;
+}
+.completed-box{
+    background-color: hsl(120, 100%, 25%,0.3) !important;
+    color: green;
+     padding:5px 30px;
+}
+.assign-task-table td{
+  font-size: 13px;
+}
+@media (max-width:992px){
+    .employee-form-card .card-body {
+        padding: 18px !important;
+    }
+    .admin-time h5{
+        font-size: 14px;
+    }
+    .admin-time span{
+        font-size: 10px;
+    }
+    .admin-time-box .green-clock-box{
+    height: 80px;
+    width: 120%;
+    padding: 10px;
+    }
+    .admin-time-box .clock-box{
+    height: 70px;
+    width: 120%;
+    padding: 10px;
+    }
+    .assign-tasks-card h3{
+       font-size: 20px;
+    }
+    .task-image img{
+        height: 8%;
+        width: 80px;
+    }
+    .employee-photo-card {
+        min-height: 200px;
+    }
+    .login-section {
+        padding: 15px;
+    }
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+    .form-actions button {
+        width: 100%;
+    }
+}
+@media (max-width:576px) {
+    
+}

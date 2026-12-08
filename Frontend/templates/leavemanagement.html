@@ -1,0 +1,124 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div data-aos="zoom-in">
+  <div class="d-flex justify-content-between align-items-center w-100 gap-2 p-3">
+    <div>
+      <h3>Leave Management</h3>
+    </div>
+    <div class="d-flex gap-2">
+      <div>
+        <select
+          name="leave-status"
+          class="form-select"
+          id="leave-status"
+        >
+          <option value="pending">All Status</option>
+          <option value="pending">Approved</option>
+          <option value="pending">Pending</option>
+          <option value="pending">Rejected</option>
+        </select>
+      </div>
+      <div>
+        <select
+          name="leave-status"
+          class="form-select"
+          id="leave-status"
+        >
+          <option value="pending">All Leave Type</option>
+          <option value="pending">Casual Leave</option>
+          <option value="pending">Personal Leave</option>
+          <option value="pending">Annual Leave</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <div data-aos="zoom-in">
+    <table class="table mt-3">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Photo</th>
+          <th>Employee</th>
+          <th>Leave Type</th>
+          <th>From-To</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+<tbody>
+  {% for leave in leave_requests %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+
+    <td>
+      {% if leave.employee.photo %}
+        <img src="{{ leave.employee.photo.url }}"
+             width="40" height="40"
+             class="rounded-circle">
+      {% else %}
+        <i class="bi-person-circle fs-3"></i>
+      {% endif %}
+    </td>
+
+    <td>{{ leave.employee.name }}</td>
+    <td>{{ leave.leave_type }}</td>
+    <td>
+      {{ leave.from_date|date:"d M" }} -
+      {{ leave.to_date|date:"d M" }}
+    </td>
+
+    <td>
+    {% if leave.status == 'Approved' %}
+        <span class="green-box p-2">Approved</span>
+    {% elif leave.status == 'Pending' %}
+        <span class="peach-box p-2">Pending</span>
+    {% elif leave.status == 'Rejected' %}
+        <span class="peach-box p-2">Rejected</span>
+    {% endif %}
+</td>
+
+    <td>
+      {% if leave.status == 'Pending' %}
+
+      <form method="POST" action="{% url 'leave_action' leave.id 'Approved' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn p-0">
+          <i class="bi-check-circle-fill text-success fs-4"></i>
+        </button>
+      </form>
+
+      <form method="POST" action="{% url 'leave_action' leave.id 'Rejected' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn p-0">
+          <i class="bi-x-circle-fill text-danger fs-4"></i>
+        </button>
+      </form>
+      {% elif leave.status == 'Approved' %}
+
+          <i class="bi bi-check-circle-fill text-success fs-4"
+            title="Approved"></i>
+
+      {% elif leave.status == 'Rejected' %}
+
+          <i class="bi bi-x-circle-fill text-danger fs-4"
+            title="Rejected"></i>
+
+      
+        {% else %}
+        <span class="green-box p-2">Completed</span> 
+        {% endif %}
+    </td>
+  </tr>
+
+  {% empty %}
+  <tr>
+    <td colspan="7" class="text-center">No Leave Requests Found</td>
+  </tr>
+  {% endfor %}
+</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,364 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div class="card mt-3 employee-bg-card">
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+  <div class="card-body welcome-page d-flex justify-content-between">
+    <div class="p-2">
+      <h3 class="style-font">Hello,<span class="logo-color">Boomi!</span>👋</h3>
+      <p>Welcome back to your workspace</p>
+      <div class="daily-date-2 d-flex align-items-center gap-3">
+        <span><i class="bi bi-calendar-date logo-color fs-5"></i></span>
+        <span>Monday,03 Nov 2026</span>
+      </div>
+    </div>
+    <div class="welcome-right d-flex align-items-center">
+      <div class="welcome-quote">
+        <p class="style-font">
+          "Keep going,<br />
+          You're doing great!"
+        </p>
+      </div>
+      <div class="welcome-image">
+        <img
+          src="{% static 'assets/images/office-girl-2.png' %}"
+          alt="office-girl"
+          height="200"
+          width="200"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-12 col-md-6 col-lg-8">
+    <div data-aos="zoom-in" data-aos-duration="1500">
+      <div class="mt-3 employee-dash-card time-tracker-card h-100">
+        <div class="d-flex justify-content-between green-card-heading">
+          <div class="d-flex gap-3">
+            <div>
+              <i class="bi bi-clock fs-3 logo-color fw-bold"></i>
+            </div>
+            <div>
+              <h5>Time Tracker Overview</h5>
+              <p>Monitor employee Working Hours</p>
+            </div>
+          </div>
+          <div>
+            <select name="" class="form-select" id="">
+              <option value="monday">Monday</option>
+              <option value="tuesday">Tuesday</option>
+            </select>
+          </div>
+        </div>
+        <div class="d-flex gap-md-4 gap-0 p-3">
+          <div class="clock-image">
+            <img
+              src="{% static 'assets/images/clock1.png' %}"
+              alt="clock-img"
+              height="200"
+              width="200"
+            />
+          </div>
+          <div class="clock-border d-flex flex-column">
+            <p>Total Working Hours</p>
+            <h1>482.5h</h1>
+          </div>
+          <div class="d-flex admin-time-box flex-column gap-3 ps-4">
+            <div class="d-flex green-clock-box clock-box gap-3">
+              <div>
+                <i class="bi bi-person-check text-success fs-3"></i>
+              </div>
+              <div class="admin-time">
+                <h5 class="mb-0">On Time</h5>
+                <div class="d-flex gap-2">
+                <span class="text-success fw-bold">{{ on_time }}</span>
+                <span>Employees</span>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex clock-box gap-3" >
+              <div>
+                <i class="bi bi-clock logo-color fs-3"></i>
+              </div>
+              <div class="admin-time">
+                <h5 class="mb-0">Late Arrivals</h5>
+                <div class="d-flex gap-2">
+                <span class="logo-color fw-bold">{{ late_arrivals }}</span>
+                <span>Employees</span>
+                </div>
+              
+              </div>
+            </div>
+            <div class="d-flex clock-box gap-3">
+              <div>
+                <i class="bi bi-flag logo-color fs-3"></i>
+              </div>
+              <div class="admin-time">
+                <h5 class="mb-0">Early Checkout</h5>
+                <div class="d-flex gap-2">
+                <span class="logo-color fw-bold">{{ early_checkout }}</span>
+                <span>Employees</span>
+                </div>
+           
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div data-aos="zoom-in" data-aos-duration="1500">
+        <div class="card p-3 mt-3 attendance-card profile-details-card h-100">
+          <div class="d-flex justify-content-between">
+            <h5 class="fw-bold">Attendance</h5>
+            <i class="bi bi-three-dots-vertical"></i>
+          </div>
+          <div class="d-flex align-items-center gap-2 mt-2">
+            <h3 class="mb-0">83%</h3>
+            <i class="bi bi-graph-up-arrow text-success"></i>
+          </div>
+          <small class="text-muted">From last week</small>
+            <div class="attendance-grid mt-4">
+
+                <div></div>
+
+                {% for day in days %}
+                    <span>{{ day }}</span>
+                {% endfor %}
+
+                {% for row in heatmap_rows %}
+
+                    <span>{{ row.hour }}</span>
+
+                    {% for cell in row.cells %}
+                        <div class="heat {{ cell }}"></div>
+                    {% endfor %}
+
+                {% endfor %}
+            </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+  <div class="col-12 col-md-7">
+    <div data-aos="zoom-in" data-aos-duration="1500">
+      <div class="card p-lg-5 p-md-0 p-3 mb-5 dashboard-card">
+        <div class="card-body">
+          <div class="chart-container">
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-bar-chart-fill fs-3 logo-color"></i>
+              <h4 class="mb-0 fw-bold">Employee Overview</h4>
+            </div>
+            <div style="height: 300px">
+              <canvas id="employeeChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-5">
+    <div>
+      <div data-aos="zoom-in" data-aos-duration="1500">
+        <div class="card leave-request-card h-100">
+          <div class="card-body">
+            <div class="d-flex gap-5 align-items-center">
+              <h3>Leave Requests</h3>
+              <p class="mb-1 pending">{{ pending_count }} pending</p>
+            </div>
+            {% for leave in pending_leaves %}
+            <div class="card p-1 leave-request-item">
+              <div class="card-body">
+                <div class="d-flex gap-5">
+                  <div class="profile-img">
+                    <img
+                      src="{% static 'assets/images/women-1.jpg' %}"
+                      alt="person-img"
+                      height="45"
+                      width="45"
+                    />
+                  </div>
+                  <div>
+                    <p class="mb-2 fw-bold leave-pending">
+                      {{ leave.employee.name }}
+                    </p>
+                    <small>
+                      {{ leave.leave_type }} {{ leave.from_date|date:"d M" }} -
+                      {{ leave.to_date|date:"d M" }}</small
+                    >
+                  </div>
+                  <div class="d-flex gap-2">
+                    <form
+                      method="POST"
+                      action="{% url 'leave_action' leave.id 'Approved' %}"
+                    >
+                      {% csrf_token %}
+                      <button type="submit" class="check">
+                        <i class="bi bi-check2"></i>
+                      </button>
+                    </form>
+
+                    <form
+                      method="POST"
+                      action="{% url 'leave_action' leave.id 'Rejected' %}"
+                    >
+                      {% csrf_token %}
+                      <button type="submit" class="close">
+                        <i class="bi bi-x-lg"></i>
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% empty %}
+            <p class="text-muted text-center">No pending leave requests</p>
+
+            {% endfor %}
+          </div>
+        </div>
+        <div data-aos="zoom-in" data-aos-duration="1500">
+          <div class="card mt-5 birthday-card h-100">
+            <div class="d-flex">
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <div class="d-flex gap-2 align-items-center">
+                    <i class="bi bi-cake2-fill birthday-icon"></i>
+                    <h5 class="fw-bold mb-0">Upcoming Birthdays</h5>
+                  </div>
+                  <a href="#" class="schedule-link">See All →</a>
+                </div>
+
+                <div class="birthday-list">
+                  {% for item in upcoming_birthdays %}
+                  <div
+                    class="birthday-item d-flex align-items-center justify-content-between"
+                  >
+                    <div class="d-flex align-items-center gap-3">
+                      {% if item.photo %}
+                      <img
+                        src="{{ item.photo.url }}"
+                        class="birthday-profile"
+                      />
+                      {% else %}
+                      <i class="bi bi-person-circle fs-2 text-secondary"></i>
+                      {% endif %}
+
+                      <div>
+                        <h6 class="mb-1 fw-semibold">{{ item.name }}</h6>
+                        <small class="text-muted">Employee</small>
+                      </div>
+                    </div>
+
+                    <span class="birthday-date">
+                      <i class="bi bi-calendar-event"></i>
+                      {{ item.date }}
+                    </span>
+                  </div>
+                  {% empty %}
+                  <p class="text-muted text-center mb-0">
+                    No upcoming birthdays
+                  </p>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {{ employee_data|json_script:"employee-data" }}
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            const canvas = document.getElementById("employeeChart");
+
+            const employeeData = JSON.parse(
+              document.getElementById("employee-data").textContent,
+            );
+
+            new Chart(canvas, {
+              type: "bar",
+
+              data: {
+                labels: [
+                  "Jan",
+                  "Feb",
+                  "March",
+                  "April",
+                  "May",
+                  "June",
+                  "July",
+                  "Aug",
+                  "Sep",
+                  "Oct",
+                  "Nov",
+                  "Dec",
+                ],
+
+                datasets: [
+                  {
+                    label: "Employees",
+                    data: employeeData,
+                    backgroundColor: "#f45f49",
+                    borderRadius: 8,
+                    barThickness: 35,
+                  },
+                ],
+              },
+
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                  legend: {
+                    display: false,
+                  },
+                },
+
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    ticks: {
+                      stepSize: 1,
+                    },
+                  },
+                  x: {
+                    grid: {
+                      display: false,
+                    },
+                  },
+                },
+              },
+            });
+          });
+        </script>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

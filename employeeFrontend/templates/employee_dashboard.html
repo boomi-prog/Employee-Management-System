@@ -1,0 +1,560 @@
+{% extends 'basicfield.html' %} {% load static %} {% block content %}
+
+<div class="card mt-3 employee-bg-card">
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+  <div class="card-body welcome-page d-flex justify-content-between">
+    <div class="ps-md-5 ps-0">
+      <h3 class="style-font">Hello,<span class="logo-color">Boomi!</span>👋</h3>
+      <p>Welcome back to your workspace</p>
+      <div class="daily-date-2 d-flex align-items-center gap-3">
+        <span><i class="bi bi-calendar-date logo-color fs-5"></i></span>
+        <span>Monday,03 Nov 2026</span>
+      </div>
+    </div>
+    <div class="welcome-right pe-md-5 pe-0 d-flex align-items-center">
+      <div class="welcome-quote">
+        <p class="style-font">
+          "Keep going,<br />
+          You're doing great!"
+        </p>
+      </div>
+      <div class="welcome-image">
+        <img
+          src="{% static 'assets/images/office-girl-2.png' %}"
+          alt="office-girl"
+          height="200"
+          width="200"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mt-4 employee-time-card">
+  <div class="col-12 col-md-6 col-lg-8">
+    <div data-aos="zoom-in" data-aos-duration="1500"  data-aos-once="true">
+      <div class="profile-details-card p-md-3 p-2 mb-4">
+        <div class="d-flex justify-content-between green-card-heading">
+          <div class="d-flex gap-3">
+            <div>
+              <i class="bi bi-clock fs-3 logo-color fw-bold"></i>
+            </div>
+            <div>
+              <h5>Time Tracker</h5>
+              <p>Track your working hours</p>
+            </div>
+          </div>
+        <div id="attendanceStatus">
+    {% if attendance and attendance.check_in and not attendance.check_out %}
+        <span class="running-badge">
+            <span></span> On Duty
+        </span>
+    {% elif attendance and attendance.check_out %}
+        <span class="running-badge">Completed</span>
+    {% else %}
+        <span class="running-badge">Not Started</span>
+    {% endif %}
+</div>
+        </div>
+        <div class="d-flex tracker-card">
+          <div class="clock-image">
+            <img
+              src="{% static 'assets/images/clock1.png' %}"
+              alt="clock-img"
+              height="200"
+              width="200"
+            />
+          </div>
+          <div class="clock-border">
+            <div class="timer-circle">
+              <div class="timer-content">
+                <i class="bi bi-clock-history"></i>
+                <h2
+                  id="timer"
+                  data-date="{% if attendance %}{{ attendance.date|date:'Y-m-d' }}{% endif %}"
+                  data-check-in="{% if attendance and attendance.check_in %}{{ attendance.check_in|time:'H:i:s' }}{% endif %}"
+                  data-check-out="{% if attendance and attendance.check_out %}{{ attendance.check_out|time:'H:i:s' }}{% endif %}"
+                >
+                  00:00:00
+                </h2>
+                <p>Hours worked today</p>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex timer flex-column gap-3">
+            <div class="d-flex clock-box gap-3">
+              <div>
+                <i class="bi bi-calendar-check logo-color fs-3"></i>
+              </div>
+              <div class="clock-check-time">
+             <h5 class="mb-0" id="checkInTime">
+    {% if attendance and attendance.check_in %}
+        {{ attendance.check_in|time:"h:i A" }}
+    {% else %}
+        0:00
+    {% endif %}
+</h5>
+                <small>Check In Time</small>
+              </div>
+            </div>
+
+            <div class="d-flex clock-box gap-3">
+              <div>
+                <i class="bi bi-flag logo-color fs-3"></i>
+              </div>
+              <div class="clock-check-time">
+             <h5 class="mb-0" id="checkOutTime">
+    {% if attendance and attendance.check_out %}
+        {{ attendance.check_out|time:"h:i A" }}
+    {% else %}
+        0:00
+    {% endif %}
+</h5>
+                <small>Check Out Time</small>
+              </div>
+            </div>
+<form id="attendanceForm">
+    {% csrf_token %}
+
+    <div id="attendanceButtons">
+
+        {% if not attendance %}
+            <button type="button"
+                    class="clock-box-1 d-flex gap-3 p-md-3 p-0 align-items-center border-0"
+                    onclick="attendanceAction('check_in')">
+                <i class="bi bi-calendar-check text-white fs-3"></i>
+                <h5 class="text-white mb-0">Check In</h5>
+            </button>
+
+        {% elif attendance.check_in and not attendance.check_out %}
+            <button type="button"
+                    class="clock-box-1 d-flex gap-3 p-md-3 p-0 align-items-center border-0"
+                    onclick="attendanceAction('check_out')">
+                <i class="bi bi-calendar-check text-white fs-3"></i>
+                <h5 class="text-white mb-0">Check Out</h5>
+            </button>
+
+        {% else %}
+            <button type="button"
+                    class="clock-box-1 border-0 p-3"
+                    disabled>
+                <h5 class="text-white mb-0">Completed</h5>
+            </button>
+        {% endif %}
+
+    </div>
+</form>
+
+<p id="attendanceMessage"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in" data-aos-duration="1500"  data-aos-once="true">
+    <div class="profile-details-card p-3 h-100">
+       <div class="calendar-card">
+
+    <div class="calendar-header">
+
+        <button class="prev-month" type="button">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <h4 class="month-year"></h4>
+
+        <button class="next-month" type="button">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <div class="calendar-weekdays">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+    </div>
+
+    <div class="calendar-grid"></div>
+
+</div>
+    </div>
+
+
+
+  </div>
+</div>
+<div class="row ">
+  <div class="col-12 col-md-6 col-lg-6" data-aos="zoom-in" data-aos-duration="1500"  data-aos-once="true">
+    <div class="row attendance-time-card">
+      <div class="col-12 col-md-6" data-aos="zoom-in" data-aos-duration="1500" data-aos-once="true">
+        <div class="card employee-dash-card my-3">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="icon-box">
+              <i class="bi bi-calendar-event-fill"></i>
+            </div>
+            <div>
+              <p>My Attendance</p>
+              <h3>24/26</h3>
+              <small>present days</small>
+              <div class="d-flex justify-content-end">
+                <span class="green-box  mt-2">92%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6" data-aos="zoom-in" data-aos-duration="1500"  data-aos-once="true">
+        <div class="card employee-dash-card my-3">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="icon-box">
+              <i class="bi bi-airplane-fill"></i>
+            </div>
+            <div>
+              <p>My Leave</p>
+              <h3>12 Days</h3>
+              <small>Balance</small>
+              <div class="d-flex justify-content-end">
+                <span class="peach-box mt-2">1 Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6" data-aos="zoom-in" data-aos-duration="1500"  data-aos-once="true">
+        <div class="card employee-dash-card my-3">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="icon-box">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div>
+              <p>My Tasks</p>
+              <h3>5 tasks</h3>
+              <small>Assigned</small>
+              <div class="d-flex justify-content-end">
+                <span class="peach-box mt-2">2 Done</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6" data-aos="zoom-in" data-aos-duration="1500" data-aos-once="true">
+        <div class="card employee-dash-card my-3">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="icon-box">
+              <i class="bi bi-wallet-fill"></i>
+            </div>
+            <div>
+              <p>My Salary</p>
+              <h3>52,000</h3>
+              <small>Latest Payslip</small>
+              <div class="d-flex justify-content-end">
+                <span class="green-box mt-2">View Details</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-6" data-aos="zoom-in" data-aos-duration="1500"  data-aos-once="true">
+    <div class="card employee-dash-card holiday-card mt-4 p-1 mb-4">
+      <div class="card-body">
+        <div
+          class="d-flex justify-content-between align-items-center clock-box mb-3 w-100"
+        >
+          <div class="d-flex align-items-center py-5 gap-3">
+            <i class="bi bi-calendar-heart logo-color fs-md-4 fs-0 icon-box"></i>
+            <h5 class="mb-0 holiday-color fw-bold">Upcoming Holidays</h5>
+          </div>
+          <div>
+            <span class="peach-box">View All</span>
+          </div>
+        </div>
+
+        {% for holiday in upcoming_holidays %}
+
+        <div class="holiday-item">
+          <div class="holiday-date-box">
+            <span>{{ holiday.date|date:"d" }}</span>
+            <small>{{ holiday.date|date:"M" }}</small>
+          </div>
+
+          <div class="holiday-details">
+            <h6>{{ holiday.name }}</h6>
+            <small>{{ holiday.date|date:"l, d M Y" }}</small>
+          </div>
+        </div>
+
+        {% empty %}
+
+        <p>No upcoming holidays</p>
+
+        {% endfor %}
+      </div>
+
+      <div class="holiday-image">
+        <img
+          src="{% static 'assets/images/coconut.png' %}"
+          alt="coconut-png"
+          height="200"
+          width="150"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 col-md-6 col-lg-6" data-aos="zoom-in" data-aos-duration="1500"  data-aos-once="true">
+    <div class="card employee-dash-card my-task-card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+         
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-clipboard-check logo-color fs-3"></i>
+            <h3 class="mb-0">My Tasks</h3>
+            </div>
+             <div>
+              <button class="peach-box border-0"><a class="text-decoration-none text-dark" href="{% url 'task_page' %}">View All</a></button>
+            </div>
+        
+           
+        
+        </div>
+        {% for task in assigned_tasks %}
+        <div class="card schedule-tag schedule-item ">
+          <div
+            class="card-body d-flex justify-content-between align-items-center"
+          >
+            <div class="d-flex align-items-center gap-lg-5 gap-3">
+              <div>
+                <i class="bi bi-bar-chart-line-fill fs-3 logo-color"></i>
+              </div>
+
+              <p class="mb-0 task-priority {{ task.priority|lower }}">
+                {{ task.priority }}
+              </p>
+              <div>
+                <p class="mb-0">{{ task.title }}</p>
+                <small
+                  >Assigned by {{ task.assigned_by }} - Due to {{ task.due_date|date:"d M Y" }}</small
+                >
+              </div>
+            </div>
+          
+
+
+
+            </div>
+          </div>
+     
+
+        {% empty %}
+        <p>No tasks assigned yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-6" data-aos="zoom-in" data-aos-duration="1500"  data-aos-once="true">
+    <div class="card employee-dash-card announce-card mt-2 p-1">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div
+            class="d-flex clock-box justify-content-between align-items-center gap-3"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-volume-up fs-4 icon-box"></i>
+              <h4 class="mb-0">Announcements</h4>
+            </div>
+            <div>
+              <p class="text-end peach-box mb-0">View All</p>
+            </div>
+          </div>
+        </div>
+
+    {% for announce in announcements %}
+
+<div class="d-flex justify-content-around my-3">
+
+    <ul>
+        {% if forloop.counter == 1 %}
+            <li class="text-danger fw-bold">New</li>
+
+        {% elif forloop.counter == 2 %}
+            <li class="text-warning fw-bold">Recent</li>
+
+        {% else %}
+            <li class="text-success fw-bold">Old</li>
+        {% endif %}
+    </ul>
+
+    <p>{{ announce.message }}</p>
+
+    {{ announce.validity|date:"M d,Y" }}
+
+</div>
+
+{% empty %}
+    <p>No announcements available</p>
+{% endfor %}
+      </div>
+    </div>
+    <div data-aos="zoom-in" data-aos-duration="1500"  data-aos-once="true">
+      <div class="card mt-2 birthday-card">
+        <div class="d-flex">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex gap-2 align-items-center">
+              <i class="bi bi-cake2-fill birthday-icon"></i>
+              <h5 class="fw-bold mb-0">Upcoming Birthdays</h5>
+            </div>
+            <a href="#" class="peach-box text-decoration-none text-dark">See All </a>
+          </div>
+          <div class="birthday-list">
+            {% for item in upcoming_birthdays %}
+            <div
+              class="birthday-item d-flex align-items-center justify-content-between"
+            >
+              <div class="d-flex align-items-center gap-3">
+                {% if item.photo %}
+                <img src="{{ item.photo.url }}" class="birthday-profile" />
+                {% else %}
+                <i class="bi bi-person-circle fs-2 text-secondary"></i> 
+                {% endif %}
+                <div>
+                  <h6 class="mb-1 fw-semibold">{{ item.name }}</h6>
+                  <small class="text-muted">Employee</small>
+                </div>
+              </div>
+              <span class="birthday-date">
+                <i class="bi bi-calendar-event"></i>
+                {{ item.date }}
+              </span>
+            </div>
+            {% empty %}
+            <p class="text-muted text-center mb-0">No upcoming birthdays</p>
+            {% endfor %}
+          </div>
+        </div>
+        </div>
+    </div>
+  </div>
+  </div>
+</div>
+<script>
+
+function formatDisplayTime(time) {
+
+    const [hours, minutes] = time.split(":");
+
+    const hour = Number(hours);
+    const period = hour >= 12 ? "PM" : "AM";
+    const displayHour = hour % 12 || 12;
+
+    return `${displayHour}:${minutes} ${period}`;
+}
+
+async function attendanceAction(action) {
+
+    const csrfToken = document.querySelector(
+        '#attendanceForm [name=csrfmiddlewaretoken]'
+    ).value;
+
+    const formData = new FormData();
+    formData.append('action', action);
+
+    try {
+
+        const response = await fetch(window.location.href, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrfToken
+            },
+            body: formData
+        });
+
+        const data = await response.json();
+
+        document.getElementById('attendanceMessage').innerText =
+            data.message;
+
+        if (!data.success) return;
+
+        const timer = document.getElementById('timer');
+        const buttons = document.getElementById('attendanceButtons');
+
+        timer.dataset.date = data.date;
+
+        if (action === "check_in") {
+
+            timer.dataset.checkIn = data.check_in_time;
+            timer.dataset.checkOut = data.check_out_time;
+            document.getElementById("checkInTime").innerText =
+                formatDisplayTime(data.check_in_time);
+
+            document.getElementById("attendanceStatus").innerHTML =
+                '<span class="running-badge"><span></span> On Duty</span>';
+
+            buttons.innerHTML = `
+                <button type="button"
+                    class="attendance-btn"
+                    onclick="attendanceAction('check_out')">
+                    <h5>Check Out</h5>
+                </button>
+            `;
+
+        } else if (action === "check_out") {
+
+            timer.dataset.checkOut = data.check_out_time;
+
+            document.getElementById("checkOutTime").innerText =
+                formatDisplayTime(data.check_out_time);
+
+            document.getElementById("attendanceStatus").innerHTML =
+                '<span class="running-badge">Completed</span>';
+
+        buttons.innerHTML = `
+            <button type="button"
+                class="clock-box-1 border-0 p-3"
+                disabled>
+                <h5 class="text-white mb-0">Completed</h5>
+            </button>
+
+            `;
+        }
+
+        startAttendanceTimer();
+
+    } catch (error) {
+
+        console.error("Attendance Error:", error);
+
+        document.getElementById('attendanceMessage').innerText =
+            "Something went wrong!";
+    }
+}
+
+</script>
+{% endblock %}

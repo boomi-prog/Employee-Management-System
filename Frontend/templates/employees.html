@@ -1,0 +1,196 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div class="card mt-3 leave-bg-card">
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+
+    <div class="card-body p-md-3 p-0 welcome-page">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="gap-3 d-flex align-items-center ">
+          <div class="announce-box ">
+              <i class="bi bi-people-fill fs-1 brown-color"></i>
+          </div>
+          <div class="mt-3">
+          <h3 class="style-font brown-color">Employees</h3>
+          <p class="text-gray">All employees details</p>
+          </div>
+
+        </div>
+        <div>
+        <button class="btn btn-warning "><a class="text-decoration-none text-white" href="{% url 'addemp_page' %}">+ Add Employee</a></button>
+        </div>
+      </div>
+    </div>
+
+</div>
+
+
+  <div data-aos="zoom-in">
+    <div class="table-responsive">
+      <table class="table mt-4">
+        <thead class="table-light">
+          <tr>
+            <th>S.No</th>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>D.O.B</th>
+            <th>Department</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for employee in employees %}
+          <tr>
+            <td>{{forloop.counter}}</td>
+            <td>
+              {% if employee.photo %}
+              <img
+                src="{{ employee.photo.url }}"
+                width="40"
+                height="40"
+                class="rounded-circle"
+              />
+              {% endif %}
+            </td>
+            <td>{{employee.name}}</td>
+            <td>{{employee.email}}</td>
+            <td>{{employee.dob}}</td>
+            <td>{{employee.department}}</td>
+            <td>{{employee.phone}}</td>
+            <td><span class="green-box rounded-pill px-2 py-1">{{employee.status}}</span></td>
+            <td>
+              <div class="d-flex gap-2">
+<button type="button"
+        class="edit-btn border-0"
+        data-bs-toggle="modal"
+        data-bs-target="#editEmployee{{ employee.id }}">
+
+    <i class="bi bi-pencil-square"></i>
+
+</button>
+              
+                <button type="button"
+        class="edit-btn border-0"
+        data-bs-toggle="modal"
+        data-bs-target="#deleteEmployee{{ employee.id }}">
+
+     <i class="bi bi-trash3-fill fs-5 delete-btn text-danger fw-bold"></i>
+
+</button>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% for employee in employees %}
+
+<div class="modal fade" id="editEmployee{{ employee.id }}" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header clock-box">
+                <h5 class="modal-title">Edit Employee</h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="POST"
+                  action="{% url 'employee_page' %}"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="employee_id"
+                       value="{{ employee.id }}">
+
+                <div class="modal-body">
+
+                    {% for field in employee.edit_form %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            {{ field.label }}
+                        </label>
+
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="text-danger">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                    <button type="submit" class="btn btn-warning">
+                        Update Employee
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="deleteEmployee{{employee.id}}" tabindex=-1>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h3 class="modal-title">Delete Employee</h3>
+        <button class="btn-close text-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex justify-content-center">
+         <i class="bi bi-exclamation-triangle-fill text-danger text-center fs-1"></i>
+        </div>
+        <h5 class="text-center mb-2">Are you sure</h5>
+        <p class="text-center text-muted">Do you Want Delete? <strong>{{employee.name}}</strong> details</p>
+      </div>
+      <div class="modal-footer">
+          <button class="btn btn-danger" data-bs-dismiss="modal">No</button>
+        <form action="{% url 'delete_employee' employee.id %}" method="POST">
+          {% csrf_token %}
+        
+        <button type="submit" class="btn btn-warning">yes</button>
+        </form>
+     
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endfor %}
+{% endblock %}

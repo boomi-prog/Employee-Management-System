@@ -1,0 +1,390 @@
+{% extends 'basicfield.html' %} {% load static %} {% block content %}
+<div class="d-flex align-items-center justify-content-between" >
+  <div class="d-flex align-items-center emp-profile gap-3">
+    <i class="bi bi-people-fill fs-2 logo-color"></i>
+    <h3 class="mb-0 employee-border">Employee Profile</h3>
+  </div>
+  <a
+    href="{% url 'editEmployeeProfile' %}"
+    class="btn btn-warning d-flex gap-2 mt-3"
+  >
+    <i class="bi bi-pencil-fill fs-5"></i>
+    <span class="fs-5">Edit Profile</span>
+  </a>
+</div>
+<div class="card mt-3 profile-bg-card">
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+  <div class="container">
+    <div class="card-body welcome-page d-flex justify-content-between">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+          <img
+            class="profile-rounded"
+            src="{{employee.photo.url}}"
+            alt="profile-img"
+          />
+          <div>
+            <h3 class="logo-color text-logo">{{employee.name}}</h3>
+            <p>{{employee.department}}</p>
+            <span class="green-box">{{employee.status}}</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="personal-profile-image">
+          <img
+            src="{% static 'assets/images/lap-image.png' %}"
+            alt="lap-image"
+            height="170"
+            width="170"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-3">
+  <div class="col-12 col-md-4 mb-4" data-aos="zoom-in" data-aos-duration="1500">
+    <div  class="card profile-details-card h-100 ">
+      <div class="d-flex">
+        <div class="card-body">
+          <div class="clock-box d-flex gap-2">
+            <div class="d-flex align-items-center gap-1">
+              <i class="bi bi-person-fill icon-box"></i>
+              <h5 class="fw-bold mb-0">Personal Details</h5>
+            </div>
+            <div>
+              <img
+                src="{% static 'assets/images/leaf.png' %}"
+                alt="leaf.img"
+                height="50"
+                width="50"
+              />
+            </div>
+          </div>
+
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-person-fill icon-box-2"></i>
+            </div>
+
+            <div class="col-4 text-gray">Full Name</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{ employee.name }}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-person-badge-fill icon-box-2"></i>
+            </div>
+
+            <div class="col-4 text-gray">Employee ID</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{ employee.employeeId }}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-calendar-date-fill icon-box-2"></i>
+            </div>
+
+            <div class="col-4 text-gray">Date Of Birth</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{ employee.dob|date:"d.m.Y" }}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-person-fill icon-box-2"></i>
+            </div>
+
+            <div class="col-4 text-gray">Gender</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{ employee.gender }}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-building-fill icon-box-2"></i>
+            </div>
+
+            <div class="col-4 text-gray">Department</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{ employee.department }}</div>
+          </div>
+
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-calendar-event-fill icon-box-2"></i>
+            </div>
+            <div class="col-4 text-gray">Joining Date</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">
+              {{ employee.joiningDate|date:"d M Y" }}
+            </div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-briefcase-fill icon-box-2"></i>
+            </div>
+            <div class="col-4 text-gray">Employment Type</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{ employee.employmentType }}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-check-circle-fill icon-box-2"></i>
+            </div>
+            <div class="col-4 text-gray">Status</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 green-box text-gray">{{ employee.status }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4 mb-4" data-aos="zoom-in" data-aos-duration="1500">
+    <div data-aos="zoom-in" class="card profile-details-card h-100 ">
+      <div class="d-flex">
+        <div class="card-body">
+          <div class="clock-box d-flex gap-2 mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="d-flex align-items-center gap-1">
+                <i class="bi bi-telephone-fill icon-box"></i>
+                <h5 class="fw-bold mb-0">Contact Details</h5>
+              </div>
+              <div>
+                <img
+                  src="{% static 'assets/images/leaf.png' %}"
+                  alt="leaf.img"
+                  height="50"
+                  width="50"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-envelope-fill icon-box-2"></i>
+            </div>
+
+            <div class="col-4 text-gray">Email</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{employee.email}}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-telephone-fill icon-box-2"></i>
+            </div>
+
+            <div class="col-4 text-gray">Phone</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{employee.phone}}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-geo-alt-fill icon-box-2"></i>
+            </div>
+            <div class="col-4 text-gray">Address</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{employee.address}}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-buildings-fill icon-box-2"></i>
+            </div>
+
+            <div class="col-4 text-gray">City</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{employee.city}}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-map-fill icon-box-2"></i>
+            </div>
+            <div class="col-4 text-gray">State</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{employee.state}}</div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-pin-map-fill icon-box-2"></i>
+            </div>
+            <div class="col-4 text-gray">Pin Code</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{employee.pinCode}}</div>
+          </div>
+
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-person-fill icon-box-2"></i>
+            </div>
+            <div class="col-4 text-gray">Emergency Contact</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">
+              {{ employee.emergencyContactName }}
+            </div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-telephone-fill icon-box-2"></i>
+            </div>
+            <div class="col-4 text-gray">Contact Number</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">
+              {{ employee.emergencyContactNumber }}
+            </div>
+          </div>
+          <div
+            class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+          >
+            <div class="col-2">
+              <i class="bi bi-people-fill icon-box-2"></i>
+            </div>
+            <div class="col-4 text-gray">Relationship</div>
+            <div class="col-1 text-gray">:</div>
+            <div class="col-5 text-gray">{{ employee.relationship }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4 mb-4" data-aos="zoom-in" data-aos-duration="1500">
+    <div data-aos="zoom-in" class="card profile-details-card h-100 ">
+      <div class="card-body">
+        <div class="clock-box d-flex gap-2">
+          <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-1">
+              <i class="bi bi-bank icon-box"></i>
+              <h5 class="fw-bold mb-0">Bank Details</h5>
+            </div>
+            <div>
+              <img
+                src="{% static 'assets/images/leaf.png' %}"
+                alt="leaf.img"
+                height="50"
+                width="50"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+        >
+          <div class="col-2">
+            <i class="bi bi-person-fill icon-box-2"></i>
+          </div>
+
+          <div class="col-5 text-gray">Account Holder Name</div>
+          <div class="col-1 text-gray">:</div>
+          <div class="col-4 text-gray">{{ employee.accountHolderName }}</div>
+        </div>
+
+        <div
+          class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+        >
+          <div class="col-2">
+            <i class="bi bi-bank icon-box-2"></i>
+          </div>
+
+          <div class="col-5 text-gray">Bank Name</div>
+          <div class="col-1 text-gray">:</div>
+          <div class="col-4 text-gray">{{ employee.bankName }}</div>
+        </div>
+
+        <div
+          class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+        >
+          <div class="col-2">
+            <i class="bi bi-wallet-fill icon-box-2"></i>
+          </div>
+
+          <div class="col-5 text-gray">Account Number</div>
+          <div class="col-1 text-gray">:</div>
+          <div class="col-4 text-gray">{{ employee.accountNumber }}</div>
+        </div>
+
+        <div
+          class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+        >
+          <div class="col-2">
+            <i class="bi bi-credit-card-2-front-fill icon-box-2"></i>
+          </div>
+          <div class="col-5 text-gray">IFSC CODE</div>
+          <div class="col-1 text-gray">:</div>
+          <div class="col-4 text-gray">{{ employee.ifscCode}}</div>
+        </div>
+        <div
+          class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+        >
+          <div class="col-2">
+            <i class="bi bi-building-fill icon-box-2"></i>
+          </div>
+          <div class="col-5 text-gray">Branch Name</div>
+          <div class="col-1 text-gray">:</div>
+          <div class="col-4 text-gray">{{ employee.branchName}}</div>
+        </div>
+        <div
+          class="d-flex p-3 align-items-center justify-content-evenly border-bottom py-2"
+        >
+          <div class="col-2">
+            <i class="bi bi-wallet2 icon-box-2"></i>
+          </div>
+          <div class="col-5 text-gray">Account Type</div>
+          <div class="col-1 text-gray">:</div>
+          <div class="col-4 text-gray">{{ employee.accountType}}</div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+{% endblock %}

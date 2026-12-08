@@ -1,0 +1,213 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div class="card my-3 attendance-bg-card">
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+  <div class="card-body welcome-page d-flex justify-content-between">
+    <div class="d-flex gap-md-5 gap-2 align-items-center p-2">
+      <div>
+        <i class="bi bi-volume-up fs-1 brown-color announce-box p-3"></i>
+      
+      </div>
+      <div>
+        <h3 class="brown-color">Announcements</h3>
+        <p>Manage Announcements for all employees</p>
+      </div>
+    </div>
+    <div>
+        <img src="{% static 'assets/images/radio2.png' %}" alt="radio" height="120" width="130">
+    </div>
+  </div>
+</div>
+<div class="card profile-details-card p-3">
+  <div class="card-body">
+    <div class="d-flex gap-3 align-items-center announce-box-2 mb-2">
+      <div>
+        <i class="bi bi-volume-up fs-3"></i>
+         
+      </div>
+      <div>
+        <h5 class="mb-0">Add Announcements</h5>
+      </div>
+    </div>
+    <form action="" method="POST">
+      {% csrf_token %}
+      <div class="row">
+        <div class="col-12 col-md-6">
+          <label for="title" class="form-label fw-bold">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            name="title"
+            id="title"
+            placeholder="Enter Announcement Title"
+          />
+        </div>
+        <div class="col-12 col-md-6">
+          <label for="message" class="form-label fw-bold">Message</label>
+          <textarea
+            type="text"
+            class="form-control"
+            name="message"
+            id="msg"
+            cols="10"
+            placeholder="Enter announcements message..."
+          ></textarea>
+        </div>
+        <div class="col-12 col-md-4">
+          <label for="validity-date" class="form-label fw-bold"
+            >Validity Until</label
+          >
+          <input
+            type="date"
+            class="form-control"
+            name="validity-date"
+            id="Validity-date"
+          />
+        </div>
+        <div class="col-12 col-md-8 text-end mt-3">
+          <button type="reset" class="reset-box">
+            <i class="bi bi-arrow-clockwise"></i>
+            <span>Reset</span>
+          </button>
+          <button class="btn btn-warning p-2">
+            <i class="bi bi-rocket-takeoff-fill"></i> <span>Publish</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="card mt-3">
+  <div class="card-body">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <i class="bi bi-list-ul icon-box fs-3 brown-color"></i>
+      <h5 class="brown-color">All Announcements</h5>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-light">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Title</th>
+            <th>Message</th>
+            <th>Valid Until</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for announce in announces %}
+          <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{announce.title}}</td>
+            <td>{{announce.message}}</td>
+            <td>{{announce.validity}}</td>
+            <td>Active</td>
+            <td>
+              <div class="d-flex gap-2">
+                <button
+                  class="edit-btn border-0"
+                  data-bs-toggle="modal"
+                  data-bs-target="#editannouncement{{announce.id}}"
+                >
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="close-btn delete-btn border-0"
+                data-bs-toggle="modal"
+                  data-bs-target="#deleteannouncement{{announce.id}}">
+                  <i class="bi bi-trash3-fill fs-5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% for announce in announces %}
+<div class="modal fade" id="editannouncement{{announce.id}}" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Announcements</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form action="{% url 'edit_announce' announce.id %}" method="POST">
+        {% csrf_token %}
+        <div class="modal-body">
+          <label for="title" class="form-label fw-bold">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            name="title"
+            id="title"
+            value="{{announce.title}}"
+          />
+          <label for="message" class="form-label fw-bold">Message</label>
+          <textarea class="form-select">{{announce.message}}</textarea>
+          <label for="validity-date" class="form-label fw-bold"
+            >Validity Until</label
+          >
+          <input
+            type="date"
+            class="form-control"
+            name="validity-date"
+            value="{{announce.validity|date:'Y-m-d'}}"
+            id="Validity-date"
+          />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-warning">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="deleteannouncement{{announce.id}}" tabindex=-1>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h3 class="modal-title">Edit Announcements</h3>
+        <button class="btn-close text-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex justify-content-center">
+         <i class="bi bi-exclamation-triangle-fill text-danger text-center fs-1"></i>
+        </div>
+        <h5 class="text-center mb-2">Are you sure</h5>
+        <p class="text-center text-muted">Do you Want Delete? <strong>{{announce.title}}</strong> announcements</p>
+      </div>
+      <div class="modal-footer">
+          <button class="btn btn-danger" data-bs-dismiss="modal">No</button>
+        <form action="{% url 'delete_announce' announce.id %}" method="POST">
+          {% csrf_token %}
+        
+        <button type="submit" class="btn btn-warning">yes</button>
+        </form>
+     
+      </div>
+    </div>
+  </div>
+</div>
+{% endfor %} {% endblock %}

@@ -1,0 +1,192 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div class="card mt-3 leave-bg-card">
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+
+    <div class="card-body welcome-page d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center justify-content-between ">
+        <div class="d-flex align-items-center gap-3">
+             <div class="announce-box">
+          <i class="bi bi-clipboard-check-fill fs-1 brown-color"></i>
+        </div>
+        <div class="assign-tasks-card">
+        <h3 class="style-font">Assign Your Tasks</h3>
+        <p>
+          Assign Tasks and keep your team on track
+          <i class="bi bi-heart-fill text-danger fs-5 mb-2"></i>
+        </p>
+        </div>
+        </div>
+     
+      </div>
+      <div class="task-image">
+        <img src="{% static 'assets/images/brain.png' %}" alt="tas.img" height="120" width="120">
+      </div>
+    </div>
+  </div>
+
+<div class="row mt-3">
+  <div class="col-12 col-md-5">
+    <div class="card employee-dash-card p2" pyt>
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <i class="bi bi-clipboard-check-fill fs-3 logo-color"></i>
+          <h5 class="mb-0">Assign New Task</h5>
+        </div>
+        <div>
+          <form method="POST">
+            {% csrf_token %}
+
+            <label for="emp_task" class="form-label fw-bold">Employee</label>
+            <select name="emp_task" class="form-select mb-2" id="emp_task">
+              <option value="">Select Employee</option>
+
+              {% for emp in employees %}
+              <option value="{{ emp.id }}">{{ emp.name }}</option>
+              {% endfor %}
+            </select>
+
+            <label for="task_title" class="form-label fw-bold"
+              >Task Title</label
+            >
+            <input
+              type="text"
+              name="task_title"
+              class="form-control mb-2"
+              id="task_title"
+              placeholder="Enter Task Title"
+              required
+            />
+            <label for="task_description" class="form-label fw-bold"
+              >Description</label
+            >
+            <textarea
+              name="task_description"
+              class="form-control mb-2"
+              id="task_description"
+              placeholder="Enter Task Description"
+              rows="3"
+              required
+            ></textarea>
+
+            <div class="row mb-2">
+              <div class="col-12 col-md-6">
+                <label for="due_date" class="form-label fw-bold"
+                  >Due Date</label
+                >
+                <input
+                  type="date"
+                  name="due_date"
+                  class="form-control"
+                  id="due_date"
+                  required
+                />
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="priority" class="form-label fw-bold"
+                  >Priority</label
+                >
+                <select
+                  name="priority"
+                  class="form-select"
+                  id="priority"
+                  required
+                >
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-center">
+              <button class="btn btn-warning mt-2 w-50" type="submit">
+                <i class="bi bi-rocket-takeoff-fill fs-5"></i>
+                Assign Tasks
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-7 h-100">
+    <div class="card profile-details-card p-3 mt-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <i class="bi bi-clipboard-check-fill fs-3 logo-color"></i>
+            <h5 class="mb-0">Assigned Tasks</h5>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table assigned-task-table">
+            <thead class="table-light">
+              <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Task</th>
+                <th>Due Date</th>
+                <th>Priority</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for task in tasks %}
+              <tr class="assign-task-table">
+                <td>
+                  {% if task.employee.photo %}
+                  <img
+                    src="{{ task.employee.photo.url }}"
+                    width="40"
+                    height="40"
+                    class="rounded-circle"
+                    style="object-fit: cover"
+                  />
+                  {% endif %}
+                </td>
+                <td>{{ task.employee.name }}</td>
+                <td>{{ task.title }}</td>
+                <td>{{ task.due_date|date:"d M Y" }}</td>
+                <td>
+                  <span class="{{ task.priority|lower }}-box rounded-pill">
+                    {{ task.priority }}
+                  </span>
+                </td>
+                <td>
+                  <span
+                    class="task-status-badge mt-3 {{ task.status|lower|cut:' '}} rounded-pill"
+                  >
+                    {{ task.status }}
+                  </span>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="6" class="text-center">No tasks assigned yet</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

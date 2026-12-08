@@ -1,0 +1,191 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+  <h3 class="logo-color">Add Employee</h3>
+<p class="text-gray">Dashboard / Employees / Add Employees</p>
+</div>
+<div>
+  <button class="btn btn-warning btn-lg"><a class="text-decoration-none text-white" href="{% url 'employee_page' %}">Back</a></button>
+</div>
+</div>
+
+<form action="" method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div data-aos="zoom-in">
+    <div class="card employee-form-card">
+      <div class="card-body">
+        <div class="row">
+          <div class="form-section-heading mb-4">
+            <div>
+              <h4>Employee Details</h4>
+              <p>Enter the employee's personal information</p>
+            </div>
+            <div class="section-icon">
+              <i class="bi bi-person-vcard"></i>
+            </div>
+          </div>
+          <div class="col-12 col-md-8">
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="name" class="form-label">Full Name</label>
+                {{employee_form.name}}
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="name" class="form-label">Email</label>
+                {{employee_form.email}}
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="name" class="form-label">D.O.B</label>
+                {{employee_form.dob}}
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="name" class="form-label">Phone</label>
+                {{employee_form.phone}}
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="name" class="form-label">Employee ID</label>
+                {{employee_form.employeeId}}
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="name" class="form-label">Department</label>
+                {{employee_form.department}}
+              </div>
+              {% comment %}
+              <div class="col-12 col-md-6 mb-3 mb-3">
+                <label for="name" class="form-label">Designation</label>
+                {{employee_form.designation}}
+              </div>
+              {% endcomment %}
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="card employee-photo-card">
+              <div class="card-body">
+                <div class="d-flex justify-content-center">
+                  <i class="bi bi-camera fs-1 camera-icon"></i>
+                </div>
+                <p class="text-center">Upload Photo</p>
+                <p class="text-center">PNG_JPG(Max 2MB)</p>
+                <div class="d-flex justify-content-center">
+                  {{employee_form.photo}}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12 col-md-4">
+            <label for="name" class="form-label">Joining Date</label>
+            {{employee_form.joiningDate}}
+          </div>
+          <div class="col-12 col-md-8">
+            <label for="name" class="form-label">Address</label>
+            {{employee_form.address}}
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="select-status" class="form-label">Status</label>
+            {{employee_form.status}}
+          </div>
+            <div class="col-12 col-md-6 my-2">
+            <label for="select-type" class="form-label">Employement Type</label>
+            {{employee_form.employmentType}}
+          </div>
+          <!-- Emergency Contact Details -->
+<div class="row mt-4">
+  <div class="login-section form-section-heading my-4">
+    <div>
+      <h4>Emergency Contact Details</h4>
+      <p>Contact information in case of emergency</p>
+    </div>
+    <div class="section-icon">
+      <i class="bi bi-telephone-plus"></i>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <label class="form-label">Contact Person Name</label>
+    {{ employee_form.emergencyContactName }}
+  </div>
+
+  <div class="col-12 col-md-4">
+    <label class="form-label">Emergency Contact Number</label>
+    {{ employee_form.emergencyContactNumber }}
+  </div>
+
+  <div class="col-12 col-md-4">
+    <label class="form-label">Relationship</label>
+    {{ employee_form.relationship }}
+  </div>
+</div>
+<!-- Bank Details -->
+<div class="row mt-4">
+  <div class="login-section form-section-heading my-4">
+    <div>
+      <h4>Bank Details</h4>
+      <p>Employee salary account information</p>
+    </div>
+    <div class="section-icon">
+      <i class="bi bi-bank"></i>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">Account Holder Name</label>
+    {{ employee_form.accountHolderName }}
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">Bank Name</label>
+    {{ employee_form.bankName }}
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">Account Number</label>
+    {{ employee_form.accountNumber }}
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">IFSC Code</label>
+    {{ employee_form.ifscCode }}
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">Branch Name</label>
+    {{ employee_form.branchName }}
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">Account Type</label>
+    {{ employee_form.accountType }}
+  </div>
+</div>
+          <div class="row">
+            <div class="login-section form-section-heading my-4">
+              <div>
+                <h4>Login Credentials</h4>
+                <p>Create employee login details</p>
+              </div>
+              <div class="section-icon">
+                <i class="bi bi-shield-lock"></i>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Username</label>
+              {{ employee_form.username }}
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label">Password</label>
+              {{ employee_form.password }}
+            </div>
+          </div>
+          <div class="col-12 col-md-6 mt-3">
+            <button class="btn btn-danger">Cancel</button>
+            <button type="submit" class="btn btn-warning">Save Employee</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}

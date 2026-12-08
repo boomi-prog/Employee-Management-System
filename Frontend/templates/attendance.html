@@ -1,0 +1,129 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div class="card mt-3 leave-bg-card">
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+    <div class="card-body welcome-page d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center justify-content-between ">
+        <div class="d-flex align-items-center gap-3">
+             <div class="announce-box">
+            <i class="bi bi-calendar-check-fill fs-1 brown-color"></i>
+        </div>
+        <div>
+        <h3 class="style-font">Attendance</h3>
+        <div class="d-flex gap-2 w-100">
+  <div>
+    <input type="date" class="form-control" name="date" id="date" />
+  </div>
+  <div>
+    <select name="all-depts" class="form-select" id="all-depts">
+      <option value="all-departments">All Departments</option>
+      <option value="all-">Developer</option>
+      <option value="testing">Testing</option>
+      <option value="marketing">Marketing</option>
+      <option value="Sales-executive">Sales Executive</option>
+    </select>
+  </div>
+  <div>
+    <select name="all-status" class="form-select" id="all-status">
+      <option value="all-sts">All Status</option>
+      <option value="present">Present</option>
+      <option value="absent">Absent</option>
+    </select>
+  </div>
+  <div>
+    <div class="search-input">
+      <input
+        type="text"
+        name="name"
+        class="form-control ps-5"
+        id="name"
+        placeholder="Search Departments"
+      />
+      <div class="search-icon">
+        <i class="bi bi-search ps-3 text-white"></i>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+        </div>
+    </div>
+      <div class="task-image">
+        <img src="{% static 'assets/images/attendance.png' %}" alt="tas.img" height="130" width="130">
+      </div>
+    </div>
+  </div>
+<div class="table-responsive">
+  <div data-aos="zoom-in">
+    <table class="table mt-4">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>photo</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Check In</th>
+          <th>Check Out</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+ <tbody>
+    {% for attendance in attendance_records %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>
+            {% if attendance.employee.photo %}
+                <img src="{{ attendance.employee.photo.url }}"
+                     width="40" height="40"
+                     class="profile-rounded-2">
+            {% else %}
+                -
+            {% endif %}
+        </td>
+        <td>{{ attendance.employee.name }}</td>
+        <td>{{ attendance.employee.department }}</td>
+        <td>
+            {% if attendance.check_in %}
+                {{ attendance.check_in|time:"h:i A" }}
+            {% else %}
+                -
+            {% endif %}
+        </td>
+        <td>
+            {% if attendance.check_out %}
+                {{ attendance.check_out|time:"h:i A" }}
+            {% else %}
+                -
+            {% endif %}
+        </td>
+        <td><span class="green-box px-2 py-1">{{ attendance.status }}</span></td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="7" class="text-center">
+            No attendance records found
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

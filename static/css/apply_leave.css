@@ -1,0 +1,86 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.leave-bg-card {
+    position: relative;
+    height: 150px;
+    background: #fff7f1;
+    border: 1px solid orange;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.leave-bg-card .card-body {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    padding: 10px 18px;
+}
+.leave-apply-card{
+    background-color: hsl(13, 86%, 81%,0.1);
+    box-shadow: 0px 0px 4px 4px   #f8b7a5;
+}
+.leave-font-size td{
+    font-size: 11px;
+}
+.leave-font-size th{
+    font-size: 12px;
+}
+.leave-table-card {
+    width: 100%;
+    min-height: 200px;
+}
+
+.leave-table-card .table {
+    width: 100%;
+}
+
+.leave-background{
+    background-color: #f8b7a5;
+    padding: 20px;
+    border-radius: 20px;
+}
+@media (max-width:992px) {
+     .leave-girl-image img{
+        width: 330px;
+    }
+    .leave-details h3{
+            font-size: 20px;
+        }
+    .leave-table-card{
+        width: 120%;
+    }
+    
+}
+
+@media (max-width:576px) {
+     .leave-girl-image img{
+        width: 300px;
+    }
+    .leave-girl-image{
+        display: flex;
+        justify-content: center;
+    }
+    .leave-table-card .table{
+        width: 100%;
+    }
+    .leave-bg-card{
+        height: 120px;
+    }
+    .glass-icon{
+        display: none;
+    }
+    .leave-bg-card .card-body {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    padding: 10px;
+}
+    .welcome-image img {
+        height: 120px;
+        width: 85px;
+    }
+    
+}

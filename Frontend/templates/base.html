@@ -1,0 +1,171 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/employeedashboard.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/employee.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/attendance.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/apply_leave.css' %}" />
+  </head>
+  <body>
+       <div class="wrapper">
+   
+      <div class="sidebar-container">
+        <div
+          class="offcanvas offcanvas-start text-white"
+          id="sidebar"
+          tabindex="-1"
+          aria-labelledby="offcanvasExampleLabel"
+        >
+          <div class="offcanvas-body p-3">
+            <div class="d-flex flex-column">
+              <div class="offcanvas-title d-flex justify-content-between">
+                <div class="d-flex flex-column gap-3 align-items-center">
+                  <i class="bi bi-people-fill logo-color mb-0 fs-1"></i>
+                  <h3 class="logo-color style-font mt-0 mb-4">EMS</h3>
+                </div>
+                <button
+                  type="button"
+                  class="btn-close btn-close-white close-btn"
+                  data-bs-dismiss="offcanvas"
+                  aria-label="Close"
+                ></button>
+              </div>
+                <div class="side-container">
+              <a
+                href="{% url 'dashboard_page' %}"
+                class="dash-box mb-4 {% if request.resolver_match.url_name == 'dashboard_page' %}active{% endif %}"
+                data-title="Dashboard"
+              >
+                <i class="bi bi-house-door-fill fs-5"></i
+              ></a>
+              <a
+                href="{% url 'employee_page' %}"
+                class="dash-box mb-4 {% if request.resolver_match.url_name == 'employee_page' %}active{% endif %}"
+                data-title="Employees"
+              >
+                <i class="bi bi-people-fill fs-5"></i
+              ></a>
+              <a
+                href="{% url 'dept_page' %}"
+                class="dash-box mb-4 {% if request.resolver_match.url_name == 'dept_page' %}active{% endif %}"
+                data-title="Departments"
+              >
+                <i class="bi bi-building fs-5"></i
+              ></a>
+              <a
+                href="{% url 'attend_page' %}"
+                class="dash-box mb-4 {% if request.resolver_match.url_name == 'attend_page' %}active{% endif %}"
+                data-title="Attendance"
+              >
+                <i class="bi bi-calendar-check-fill fs-5"></i
+              ></a>
+                  <a
+                  href="{% url 'assign_task_page' %}"
+                  class="dash-box mb-3 {% if request.resolver_match.url_name == 'assign_task_page' %}active{% endif %}"
+                  data-title="Assign Tasks"
+                >
+                   <i class="bi bi-clipboard-check fs-5"></i>
+                </a>
+                  <a
+                  href="{% url 'announce_page' %}"
+                  class="dash-box mb-3 {% if request.resolver_match.url_name == 'announce_page' %}active{% endif %}"
+                  data-title="Announcement"
+                >
+                  <i class="bi bi-volume-up fs-5"></i>
+                </a>
+              <a
+                href="{% url 'leave_page' %}"
+                class="dash-box mb-4 {% if request.resolver_match.url_name == 'leave_page' %}active{% endif %}"
+                data-title="Leave Management"
+              >
+                <i class="bi bi-airplane-fill fs-5"></i
+              ></a>
+              <a
+                href="{% url 'salary_page' %}"
+                class="dash-box mb-4 {% if request.resolver_match.url_name == 'salary_page' %}active{% endif %}"
+                data-title="Salary"
+              >
+                <i class="bi bi-wallet-fill fs-5"></i>
+              </a>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-container">
+        <div class="toggle-container">
+        <button
+        class="btn btn-peach d-lg-none m-3 toggle-btn"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#sidebar"
+      >
+        <i class="bi bi-list fs-4"></i>
+      </button>
+        <div
+          class="d-flex justify-content-between align-items-center"
+        >
+          <div class="search-input">
+            <input
+              type="text"
+              name="name"
+              class="search-box ps-0"
+              id="name"
+              placeholder="Search here..."
+            />
+            <div class="search-icon">
+              <i class="bi bi-search glass-icon ps-md-3 ps-0"></i>
+            </div>
+          </div>
+
+          <div class="d-flex gap-4 align-items-center">
+            <div class="notification-bell">
+              <i class="bi bi-bell fs-3"></i>
+              <div class="notification-count">
+                <p>1</p>
+              </div>
+            </div>
+            <div class="d-flex gap-4 profile-img align-items-center">
+              <img
+                src="{% static 'assets/images/women-1.jpg' %}"
+                alt="profile.img"
+                height="45px"
+                width="45px"
+              />
+               <div class="profile-name">
+                <p class="brown-color fw-bold mb-0">Boomika</p>
+                <small class="">Admin</small>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+        {% block content %} {% endblock %}
+      </div>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{% static 'js/canva.js' %}"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>

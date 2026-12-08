@@ -1,0 +1,258 @@
+{% extends 'basicfield.html' %} {% load static %} {% block content %}
+<div class="card mt-3 leave-bg-card">
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+  <div class="container">
+    <div class="card-body welcome-page d-flex justify-content-between align-items-center" >
+      <div class="">
+        <h3 class="style-font">Apply For Leave</h3>
+        <p>
+          Take a Short break...Recharge Yourself
+          <i class="bi bi-heart-fill text-danger fs-5 mb-2"></i>
+        </p>
+      </div>
+      <div class="welcome-right d-flex align-items-center">
+        <div class="welcome-quote">
+          <p class="style-font">
+            "You Deserve,<br />
+            Some Times Off!"
+          </p>
+        </div>
+        <div class="welcome-image">
+          <img
+            src="{% static 'assets/images/leaf.png' %}"
+            alt="office-girl"
+            height="200"
+            width="200"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mt-3">
+  <div class="col-12 col-md-4" data-aos="zoom-in" data-aos-duration="1500">
+    <div class="row">
+      <div class="col-12 col-md-4 " data-aos="zoom-in" data-aos-duration="1500">
+        <div class="leave-girl-image">
+        <img
+          src="{% static 'assets/images/leave-toy.png' %}"
+          alt="leave-toy-img"
+        
+          width="400"
+        />
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="card leave-apply-card  my-4 p-2 leave-table-card">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3 fs-4 gap-4">
+              <i class="bi bi-clock logo-color"></i>
+              <h3 class="mb-0">My Leave Requests</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="table w-100 p-5 mb-0">
+                <thead class="leave-font-size">
+                  <tr>
+                    <th>S.No</th>
+                    <th>Leave </th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody class="leave-font-size">
+                  {% for leave in leave_requests %}
+                  <tr class="p-5">
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ leave.leave_type }}</td>
+                    <td>{{ leave.from_date|date:"d M Y" }}</td>
+                    <td>{{ leave.to_date|date:"d M Y" }}</td>
+
+                    <td>
+                      {% if leave.status == 'Pending' %}
+                      <span class="peach-box-1">Pending</span>
+
+                      {% elif leave.status == 'Approved' %}
+                      <span class="green-box-1">Approved</span>
+
+                      {% elif leave.status == 'Rejected' %}
+                      <span class="peach-box-1">Rejected</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="5" class="text-center">
+                      No Leave Requests Found
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% if page_obj.has_other_pages %}
+<nav class="mt-3">
+    <ul class="pagination justify-content-center">
+
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        </li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+        </li>
+        {% endif %}
+
+    </ul>
+</nav>
+{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-8" data-aos="zoom-in" data-aos-duration="1500">
+    <div class="row">
+      <div class="col-12 col-md-4" data-aos="zoom-in" data-aos-duration="1500">
+        <div class="card employee-dash-card mb-3">
+          <div class="card-body d-flex gap-3">
+            <div class="icon-box">
+              <i class="bi bi-calendar3"></i>
+            </div>
+            <div class="leave-details">
+              <p class="mb-2">Total Leave</p>
+              <h3>15 Days</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4" data-aos="zoom-in" data-aos-duration="1500">
+        <div class="card employee-dash-card mb-3">
+          <div class="card-body d-flex gap-3">
+            <div class="icon-box">
+              <i class="bi bi-calendar3"></i>
+            </div>
+            <div class="leave-details">
+              <p class="mb-2">Used Leave</p>
+              <h3>15 Days</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4" data-aos="zoom-in" data-aos-duration="1500">
+        <div class="card employee-dash-card w-100 mb-3">
+          <div class="card-body d-flex gap-3">
+            <div class="icon-box">
+              <i class="bi bi-calendar3"></i>
+            </div>
+            <div class="leave-details">
+              <p class="mb-2">Remaining</p>
+              <h3>15 Days</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-11 mt-3 ms-md-5 ms-0" data-aos="zoom-in" data-aos-duration="1500">
+        <div class="card leave-apply-card p-md-4 p-2 mt-3 h-100">
+          <div class="d-flex leave-background align-items-center gap-3 mb-2">
+            <i class="bi bi-rocket-takeoff-fill fs-4 logo-color"></i>
+            <h4 class="fw-bold">Leave Application Form</h4>
+          </div>
+
+          <form action="" method="POST">
+            {% csrf_token %} {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+            <div class="row">
+              <div class="col-12 my-2">
+                <label for="leave" class="form-label fw-bold">Leave Type</label>
+                <select
+                  name="leave_type"
+                  class="form-select"
+                  id="leave_type"
+                  required
+                >
+                <option value="Leave Type">Leave Type</option>
+                  <option value="Casual Leave">Casual Leave</option>
+                  <option value="Sick Leave">Sick Leave</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12 col-md-6 my-2">
+                <label for="from-date" class="form-label fw-bold"
+                  >From Date</label
+                >
+                <input
+                  type="date"
+                  class="form-control"
+                  name="from_date"
+                  id="from_date"
+                />
+              </div>
+              <div class="col-12 col-md-6 my-2">
+                <label for="to-date" class="form-label fw-bold">to Date</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  name="to_date"
+                  id="to_date"
+                />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-12 col-md- my-2">
+                <label for="reason" class="fw-bold">Reason</label>
+                <textarea
+                  name="reason"
+                  class="form-control"
+                  rows="3"
+                  id="reason"
+                ></textarea>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center">
+              <button
+                class="btn-warning border border-none p-2 rounded d-flex align-items-center justify-content-center gap-3 mt-2 w-50"
+                type="submit"
+              >
+                <i class="bi bi-rocket-takeoff-fill fs-4"></i>
+                <div class="mb-0">Apply Leave</div>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

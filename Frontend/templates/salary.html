@@ -1,0 +1,168 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div class="card mt-3 leave-bg-card">
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+
+    <div class="card-body p-3 welcome-page">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="gap-3 d-flex align-items-center">
+          <div class="announce-box ">
+            <i class="bi bi-wallet-fill fs-1 brown-color"></i>
+          </div>
+          <div class="mt-3">
+          <h3 class="style-font brown-color">Salary</h3>
+          <p class="text-gray">All employees salary details</p>
+          </div>
+
+        </div>
+        <div>
+       <div>
+       <button type="submit" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#salarymodal">+ Add Salary</button>
+    </div>
+        </div>
+      </div>
+    </div>
+
+</div>
+
+
+<div class="modal fade profile-details-card" id="salarymodal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Add Salary</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="" method="POST">
+          {% csrf_token %}
+          <label for="employee_name" class="form-label">Employee Name</label>
+          <input type="text" name="employee_name" class="form-control" id="employee_name">
+          <label for="basic_salary" class="form-label">Basic salary</label>
+          <input type="number" name="basic_salary" class="form-control" id="basic_salary">
+          <label for="allowance" class="form-label">Allowance</label>
+          <input type="number" name="allowance" class="form-control" id="allowance">
+          <label for="deduction" class="form-label">Deduction</label>
+          <input type="number" name="deduction" class="form-control" id="deduction">
+          <label for="net_salary" class="form-label">Net Salary</label>
+          <input type="number" name="net_salary" class="form-control" id="net_salary">
+        
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-warning">Save changes</button>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="table-responsive">
+  <div data-aos="zoom-in">
+    <table class="table mt-3">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Employee</th>
+          <th>Basic Salary</th>
+          <th>Allowance</th>
+          <th>Deduction</th>
+          <th>Net Salary</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for salary in salary_details %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{salary.employee_name}}</td>
+          <td>{{salary.basic_salary}}</td>
+          <td>{{salary.allowance}}</td>
+          <td>{{salary.deduction}}</td>
+          <td>{{salary.net_salary}}</td>
+
+            <td>
+              <div class="d-flex gap-2">
+              <button type="button" class="submit edit-btn border-0" data-bs-toggle="modal" data-bs-target="#editSalary{{salary.id}}"><i class="bi bi-pencil-square fs-5 text-white"></i></button>  
+              <button type="button" class="submit delete-btn border-0" data-bs-toggle="modal" data-bs-target="#deletesalary{{salary.id}}"> <i class="bi bi-trash3-fill fs-5 text-white fw-bold"></i>
+              </div>
+            </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+ {% for salary in salary_details %}
+<div class="modal fade profile-details-card" id="editSalary{{salary.id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Add Salary</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="{% url 'edit_salary' salary.id %}" method="POST">
+          {% csrf_token %}
+          <label for="employee_name" class="form-label">Employee Name</label>
+          <input type="text" name="employee_name" value="{{salary.employee_name}}" class="form-control" id="employee_name">
+          <label for="basic_salary" class="form-label">Basic salary</label>
+          <input type="number" name="basic_salary" value="{{salary.basic_salary}}" class="form-control" id="basic_salary">
+          <label for="allowance" class="form-label">Allowance</label>
+          <input type="number" name="allowance" value="{{salary.allowance}}" class="form-control" id="allowance">
+          <label for="deduction" class="form-label">Deduction</label>
+          <input type="number" name="deduction" value="{{salary.deduction}}" class="form-control" id="deduction">
+          <label for="net_salary" class="form-label">Net Salary</label>
+          <input type="number" name="net_salary" value="{{salary.net_salary}}" class="form-control" id="net_salary">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-warning">Save changes</button>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="deletesalary{{salary.id}}" tabindex=-1>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h3 class="modal-title">Delete slary</h3>
+        <button class="btn-close text-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex justify-content-center">
+         <i class="bi bi-exclamation-triangle-fill text-danger text-center fs-1"></i>
+        </div>
+        <h5 class="text-center mb-2">Are you sure</h5>
+        <p class="text-center text-muted">Do you Want Delete? <strong>{{salary.employee_name}}</strong> details</p>
+      </div>
+      <div class="modal-footer">
+          <button class="btn btn-danger" data-bs-dismiss="modal">No</button>
+        <form action="{% url 'delete_salary' salary.id %}" method="POST">
+          {% csrf_token %}
+        
+        <button type="submit" class="btn btn-warning">yes</button>
+        </form>
+     
+      </div>
+    </div>
+  </div>
+</div>
+ {% endfor %}
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends 'basicfield.html' %} {% load static %} {% block content %}
+<div class="card my-3 attendance-bg-card " >
+  <svg class="curve-design" viewBox="0 0 900 220" preserveAspectRatio="none">
+    <path
+      d="M0 0 H350 C300 55 280 90 330 125 C370 155 400 180 390 220 H0 Z"
+      fill="#ffe4d3"
+    />
+    <path
+      d="M350 220 C410 170 470 150 520 180 C560 200 580 210 620 220 Z"
+      fill="#ffd0b8"
+    />
+    <path
+      d="M650 0 H900 V220 H720 C760 170 730 135 680 115 C620 90 610 45 650 0 Z"
+      fill="#ffd9c4"
+    />
+    <path
+      d="M0 0 H220 C180 45 120 55 70 85 C35 105 15 125 0 145 Z"
+      fill="#fff0e7"
+    />
+  </svg>
+  <div class="card-body welcome-page d-flex justify-content-between align-items-center">
+    <div class="d-flex gap-md-4 gap-0 align-items-center">
+      <div> <i class="bi bi-clipboard-check brown-color announce-box fs-1"></i></div>
+       <div>
+    <h3 class="text-gray attend my-3">My Tasks</h3>
+    <p class="text-gray">Tract your attendance details</p>
+  </div>
+    </div>
+  
+  
+  <div>
+    <input
+      type="date"
+      class="form-control"
+      name="attend-date"
+      id="attend-date"
+    />
+  </div>
+  </div>
+</div>
+<div class="d-flex justify-content-between align-items-center">
+
+</div>
+<!-- <div class="col-12 col-md-12">
+    <div class="card employee-dash-card">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex gap-3 mb-3">
+            <i class="bi bi-clipboard-check logo-color fs-5"></i>
+            <h5 class="mb-0">My Tasks</h5>
+          </div>
+          <div class="peach-box">See All</div>
+        </div>
+      </div>
+    </div>
+  </div>-->
+<div class="row">
+  <div class="col-12 col-md-12" data-aos="zoom-in" data-aos-duration="1500">
+    <div class="card employee-dash-card">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            
+                   <i class="bi bi-clipboard-check logo-color fs-3"></i>
+            <h3 class="mb-0">My Tasks</h3>
+          </div>
+        </div>
+        {% for task in assigned_tasks %}
+        <div class="card schedule-tag schedule-item ">
+          <div
+            class="card-body d-flex justify-content-between align-items-center"
+          >
+            <div class="d-flex align-items-center gap-md-5 gap-4">
+              <div>
+                <i class="bi bi-bar-chart-line-fill fs-3 logo-color"></i>
+              </div>
+
+              <p class="mb-0 task-priority {{ task.priority|lower }}">
+                {{ task.priority }}
+              </p>
+              <div>
+                <p class="mb-0">{{ task.title }}</p>
+                <small
+                  >Assigned by {{ task.assigned_by }} - Due to {{ task.due_date|date:"d M Y" }}</small
+                >
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-center align-items-center flex-md-row flex-column ">
+<span class="peach-box {{ task.status|lower|slugify }}">
+    {{ task.status }}
+</span>
+</span>
+
+             <button
+    type="button"
+    class="btn btn-warning m-2"
+    data-bs-toggle="modal"
+    data-bs-target="#updateTask{{ task.id }}"
+>
+    Update
+</button>
+
+
+            </div>
+          </div>
+        </div>
+
+        {% empty %}
+        <p>No tasks assigned yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+                 
+
+  </div>
+</div>
+
+{% for task in assigned_tasks %}
+
+<div
+    class="modal fade"
+    id="updateTask{{ task.id }}"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered ">
+        <div class="modal-content">
+
+            <div class="modal-header clock-box">
+                <h5 class="modal-title">Update Task</h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+            </div>
+            <form method="POST" action="{% url 'update_task' task.id %}">
+                {% csrf_token %}
+
+                <div class="modal-body">
+                    <label class="form-label">Task Name</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        value="{{ task.title }}"
+                        readonly
+                    >
+
+                    <label class="form-label mt-3">Task Status</label>
+                    <select name="status" class="form-select" required>
+                        <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                        <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn btn-warning">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endfor %}
+
+{% endblock %}
