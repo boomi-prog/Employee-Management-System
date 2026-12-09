@@ -20,7 +20,7 @@ urlpatterns = [
     path("editAnnounce/<int:id>/",EditAnnounce.as_view(),name="edit_announce"),
     path("deleteAnnounce/<int:id>/",DeleteAnnounce.as_view(),name="delete_announce"),
     path('create-admin/', CreateAdmin.as_view(), name='create_admin'),
-    path('admin-login/', AdminLogin.as_view(), name='admin_login'),
+    path('', AdminLogin.as_view(), name='admin_login'),
     path('leave-action/<int:leave_id>/<str:status>/', LeaveAction.as_view(),name='leave_action'),
     path('assignTasks/',AssignTasks.as_view(),name="assign_task_page"),
 ]

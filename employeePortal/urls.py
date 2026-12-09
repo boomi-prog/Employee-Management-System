@@ -9,6 +9,6 @@ urlpatterns = [
     path('update-task/<int:task_id>/', UpdateTaskView.as_view(),name='update_task'),
     path('attendance/',EmployeeAttendance.as_view(),name="attendance_page"),
     path('leave/',ApplyLeave.as_view(),name="applyleave_page"),
-    path('login/', EmployeeLogin, name='employee_login'),
+    path('', EmployeeLogin, name='employee_login'),
     path('logout/', EmployeeLogout, name='employee_logout'),
 ]
