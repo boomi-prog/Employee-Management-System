@@ -1,3 +1,4 @@
+
 let attendanceInterval;
 
 function startAttendanceTimer() {
@@ -10,24 +11,23 @@ function startAttendanceTimer() {
     const checkIn = timer.dataset.checkIn;
     const checkOut = timer.dataset.checkOut;
 
-    if (!date || !checkIn) {
+    if (!date || !checkIn || checkIn === "NaN") {
         timer.textContent = "00:00:00";
         return;
     }
 
     const clockInTime = new Date(`${date}T${checkIn}`).getTime();
 
-    if (checkOut) {
-
-        const clockOutTime = new Date(`${date}T${checkOut}`).getTime();
-
-        updateTimer(clockOutTime);
+    if (isNaN(clockInTime)) {
+        timer.textContent = "00:00:00";
         return;
     }
 
     function updateTimer(endTime = Date.now()) {
 
-        let seconds = Math.floor((endTime - clockInTime) / 1000);
+        let seconds = Math.floor(
+            (endTime - clockInTime) / 1000
+        );
 
         seconds = Math.max(0, seconds);
 
@@ -41,7 +41,21 @@ function startAttendanceTimer() {
             String(remainingSeconds).padStart(2, "0");
     }
 
+    if (checkOut && checkOut !== "NaN") {
+
+        const clockOutTime =
+            new Date(`${date}T${checkOut}`).getTime();
+
+        if (!isNaN(clockOutTime)) {
+            updateTimer(clockOutTime);
+            return;
+        }
+    }
+
     updateTimer();
 
     attendanceInterval = setInterval(updateTimer, 1000);
 }
+
+
+startAttendanceTimer();
