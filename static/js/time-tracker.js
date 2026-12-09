@@ -20,8 +20,6 @@ function formatDisplayTime(time) {
 
     return `${displayHour}:${minutes} ${period}`;
 }
-
-
 function startAttendanceTimer() {
 
     const timer = document.getElementById("timer");
