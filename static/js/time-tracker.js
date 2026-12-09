@@ -25,7 +25,6 @@ function startAttendanceTimer() {
         return;
     }
 
-    // Check Out pannala na current time varaikkum run aaganum
     function updateTimer(endTime = Date.now()) {
 
         let seconds = Math.floor((endTime - clockInTime) / 1000);

@@ -98,7 +98,6 @@ class EmployeeTask(models.Model):
         ('Medium', 'Medium'),
         ('Low', 'Low'),
     ]
-
     STATUS_CHOICES = [
         ('Pending', 'Pending'),
         ('In Progress', 'In Progress'),
@@ -160,9 +159,7 @@ class LeaveRequest(models.Model):
         choices=STATUS_CHOICES,
         default='Pending'
     )
-
     created_at = models.DateTimeField(auto_now_add=True)
-
     def __str__(self):
         return f"{self.employee.name} - {self.leave_type}"
 class AdminDetails(models.Model):
