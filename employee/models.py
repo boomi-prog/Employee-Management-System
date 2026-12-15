@@ -131,8 +131,6 @@ class EmployeeDetails(models.Model):
         ('Salary', 'Salary'),
     ]
 
-    # USER RELATIONSHIP
-
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -141,7 +139,6 @@ class EmployeeDetails(models.Model):
         related_name='employee_details'
     )
 
-    # EMPLOYEE BASIC DETAILS
 
     name = models.CharField(
         max_length=200,

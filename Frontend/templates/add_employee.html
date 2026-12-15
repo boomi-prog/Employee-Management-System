@@ -9,7 +9,7 @@
 </div>
 </div>
 
-<form action="" method="POST" enctype="multipart/form-data">
+<form action="" method="POST" enctype="multipart/form-data" id="employeeForm" novalidate>
   {% csrf_token %}
   <div data-aos="zoom-in">
     <div class="card employee-form-card">
@@ -29,26 +29,32 @@
               <div class="col-12 col-md-6">
                 <label for="name" class="form-label">Full Name</label>
                 {{employee_form.name}}
+                {{ employee_form.name.errors }}
               </div>
               <div class="col-12 col-md-6">
                 <label for="name" class="form-label">Email</label>
                 {{employee_form.email}}
+                {{ employee_form.email.errors }}
               </div>
               <div class="col-12 col-md-6">
                 <label for="name" class="form-label">D.O.B</label>
                 {{employee_form.dob}}
+                {{ employee_form.dob.errors }}
               </div>
               <div class="col-12 col-md-6">
                 <label for="name" class="form-label">Phone</label>
                 {{employee_form.phone}}
+                {{ employee_form.phone.errors }}
               </div>
               <div class="col-12 col-md-6">
                 <label for="name" class="form-label">Employee ID</label>
                 {{employee_form.employeeId}}
+                {{ employee_form.employeeId.errors }}
               </div>
               <div class="col-12 col-md-6">
                 <label for="name" class="form-label">Department</label>
                 {{employee_form.department}}
+                {{employee_form.department.errors}}
               </div>
               {% comment %}
               <div class="col-12 col-md-6 mb-3 mb-3">
@@ -77,18 +83,23 @@
           <div class="col-12 col-md-4">
             <label for="name" class="form-label">Joining Date</label>
             {{employee_form.joiningDate}}
+            {{ employee_form.joiningDate.errors }}
+
           </div>
           <div class="col-12 col-md-8">
             <label for="name" class="form-label">Address</label>
             {{employee_form.address}}
+            {{employee_form.address.errors}}
           </div>
           <div class="col-12 col-md-6">
             <label for="select-status" class="form-label">Status</label>
             {{employee_form.status}}
+            {{employee_form.status.errors}}
           </div>
             <div class="col-12 col-md-6 my-2">
             <label for="select-type" class="form-label">Employement Type</label>
             {{employee_form.employmentType}}
+            {{employee_form.employmentType.errors}}
           </div>
           <!-- Emergency Contact Details -->
 <div class="row mt-4">
@@ -105,16 +116,19 @@
   <div class="col-12 col-md-4">
     <label class="form-label">Contact Person Name</label>
     {{ employee_form.emergencyContactName }}
+    {{ employee_form.emergencyContactName.errors }}
   </div>
 
   <div class="col-12 col-md-4">
     <label class="form-label">Emergency Contact Number</label>
     {{ employee_form.emergencyContactNumber }}
+    {{ employee_form.emergencyContactNumber.errors }}
   </div>
 
   <div class="col-12 col-md-4">
     <label class="form-label">Relationship</label>
     {{ employee_form.relationship }}
+    {{ employee_form.relationship.errors }}
   </div>
 </div>
 <!-- Bank Details -->
@@ -132,31 +146,37 @@
   <div class="col-12 col-md-6">
     <label class="form-label">Account Holder Name</label>
     {{ employee_form.accountHolderName }}
+    {{ employee_form.accountHolderName.errors }}
   </div>
 
   <div class="col-12 col-md-6">
     <label class="form-label">Bank Name</label>
     {{ employee_form.bankName }}
+    {{ employee_form.bankName.errors }}
   </div>
 
   <div class="col-12 col-md-6">
     <label class="form-label">Account Number</label>
     {{ employee_form.accountNumber }}
+    {{ employee_form.accountNumber.errors }}
   </div>
 
   <div class="col-12 col-md-6">
     <label class="form-label">IFSC Code</label>
     {{ employee_form.ifscCode }}
+    {{ employee_form.ifscCode.errors }}
   </div>
 
   <div class="col-12 col-md-6">
     <label class="form-label">Branch Name</label>
     {{ employee_form.branchName }}
+    {{ employee_form.branchName.errors}}
   </div>
 
   <div class="col-12 col-md-6">
     <label class="form-label">Account Type</label>
     {{ employee_form.accountType }}
+    {{ employee_form.accountType.errors}}
   </div>
 </div>
           <div class="row">
@@ -172,11 +192,13 @@
             <div class="col-12 col-md-6">
               <label class="form-label">Username</label>
               {{ employee_form.username }}
+              {{ employee_form.username.errors }}
             </div>
 
             <div class="col-12 col-md-6">
               <label class="form-label">Password</label>
               {{ employee_form.password }}
+              {{ employee_form.password.errors }}
             </div>
           </div>
           <div class="col-12 col-md-6 mt-3">
