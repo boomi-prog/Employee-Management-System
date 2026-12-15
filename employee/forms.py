@@ -1,10 +1,11 @@
 from django import forms
 from .models import *
 from django.contrib.auth.models import User
-
 from django import forms
 from .models import EmployeeDetails
-
+from django import forms
+from django.core.exceptions import ValidationError
+from django.utils import timezone
 
 class Employee_Form(forms.ModelForm):
     username = forms.CharField(
@@ -33,7 +34,6 @@ class Employee_Form(forms.ModelForm):
             'employeeId',
             'gender',
             'department',
-   
             'joiningDate',
             'employmentType',
             'address',
@@ -89,8 +89,6 @@ class Employee_Form(forms.ModelForm):
             'department': forms.Select(attrs={
                 'class': 'form-select'
             }),
-
-        
 
             'joiningDate': forms.DateInput(attrs={
                 'class': 'form-control',

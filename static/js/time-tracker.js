@@ -33,7 +33,6 @@ function startAttendanceTimer() {
     const checkIn = timer.dataset.checkIn;
     const checkOut = timer.dataset.checkOut;
 
-  
     if (
         !date ||
         !checkIn ||
@@ -188,9 +187,7 @@ async function attendanceAction(action) {
                 <button type="button"
                     class="clock-box-1 border-0 p-3 attendance-btn"
                     onclick="attendanceAction('check_out')">
-
                     <h5 class="text-white mb-0">Check Out</h5>
-
                 </button>
             `;
 
