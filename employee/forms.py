@@ -340,7 +340,7 @@ class Employee_Form(forms.ModelForm):
     def clean_pinCode(self):
         pin = self.cleaned_data.get('pinCode')
 
-        if not pin.isdigit() or len(pin) != 6:
+        if pin and (not pin.isdigit() or len(pin) != 6):
             raise ValidationError("PIN code must contain 6 digits.")
 
         return pin
