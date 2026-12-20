@@ -179,9 +179,38 @@
           padding: 40px 25px;
         }
       }
+      .peach-btn{
+   background-color: peachpuff;
+   color: white;
+   padding: 10px 10px;
+   border-radius: 20px;
+   border: none;
+ 
+}
+.admin-btn{
+ animation: admin 2s ease-in-out 1s infinite;
+}
+.peach-btn:hover{
+  cursor: pointer;
+}
+@keyframes admin {
+    0%{
+      transform: translateY(0px);
+    }
+    25%{
+      transform: translateY(5px);
+    }
+     50%{
+      transform: translateY(5px);
+    }
+     100%{
+      transform: translateY(0px);
+    }
+}
     </style>
   </head>
   <body>
+    
     <div class="login-container">
       <div class="login-image">
         <div class="people-icon">
@@ -210,9 +239,13 @@
           width="300"
         />
       </div>
-
+       
       <div class="login-form">
+        <div class="d-flex justify-content-end mb-4 admin-btn">
+       <span> <a href="{% url 'admin_login' %}" class="text-dark text-decoration-none text-muted peach-btn">Admin Login</a></span>
+       </div>
         <div class="d-flex justify-content-center">
+          
           <i class="bi bi-person-workspace logo"></i>
         </div>
 
@@ -268,7 +301,7 @@
           </button>
 
           <div class="d-flex gap-2 justify-content-center mt-1">
-          <span class="text-dark">Don't have an account?</span> <span><a class="logo-color" href="">Contact admin</a> </span>
+          <span class="text-dark">Don't have an account?</span> <span><a class="logo-color" href="{% href 'admin_login' %}">Contact admin</a> </span>
           </div>
         </form>
       </div>

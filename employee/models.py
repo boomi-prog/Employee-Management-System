@@ -214,8 +214,6 @@ class EmployeeDetails(models.Model):
         upload_to="images/"
     )
 
-    # ADDRESS DETAILS
-
     city = models.CharField(
         max_length=100,
         null=True,
@@ -240,7 +238,6 @@ class EmployeeDetails(models.Model):
         ]
     )
 
-    # EMERGENCY CONTACT DETAILS
 
     emergencyContactName = models.CharField(
         max_length=100,
@@ -272,8 +269,6 @@ class EmployeeDetails(models.Model):
         null=True,
         blank=True
     )
-
-    # BANK DETAILS
 
     accountHolderName = models.CharField(
         max_length=100,
@@ -330,7 +325,6 @@ class EmployeeDetails(models.Model):
         blank=True
     )
 
-    # CUSTOM MODEL VALIDATIONS
 
     def clean(self):
 
@@ -338,7 +332,6 @@ class EmployeeDetails(models.Model):
 
         today = timezone.localdate()
 
-        # 1. DOB VALIDATION
 
         if self.dob and self.dob >= today:
 
@@ -346,7 +339,6 @@ class EmployeeDetails(models.Model):
                 'dob': 'Date of birth must be in the past.'
             })
 
-        # 2. JOINING DATE VALIDATION
 
         if self.joiningDate and self.joiningDate > today:
 
@@ -354,7 +346,6 @@ class EmployeeDetails(models.Model):
                 'joiningDate': 'Joining date cannot be in the future.'
             })
 
-        # 3. JOINING DATE MUST BE AFTER DOB
 
         if self.dob and self.joiningDate:
 
@@ -364,7 +355,6 @@ class EmployeeDetails(models.Model):
                     'joiningDate': 'Joining date must be after date of birth.'
                 })
 
-        # 4. BANK DETAILS VALIDATION
 
         bank_fields = [
             self.accountHolderName,
@@ -381,7 +371,6 @@ class EmployeeDetails(models.Model):
                 "Please fill in all bank details or leave all bank fields empty."
             )
 
-        # 5. EMERGENCY CONTACT VALIDATION
 
         emergency_fields = [
             self.emergencyContactName,

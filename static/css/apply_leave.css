@@ -66,6 +66,9 @@
     .leave-table-card .table{
         width: 100%;
     }
+    .leave-table-card{
+        width: 100%;
+    }
     .leave-bg-card{
         height: 120px;
     }

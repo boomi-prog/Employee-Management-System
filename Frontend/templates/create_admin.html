@@ -14,23 +14,51 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
     />
+    <style>
+      .bg-peach{
+        background-color: peachpuff;
+      }
+      .logo {
+    width: 60px;
+    height: 60px;
+    background: #f0b5a4;
+    color: #d94e3b;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+.text-orange{
+   color: #d94e3b;
+}
+.btn-login {
+    background: #d94e3b;
+    color: white;
+    font-size: 15px;
+    padding: 12px;
+    border: none;
+}
+    </style>
   </head>
 
-  <body class="bg-dark text-white">
+  <body class="bg-peach text-white">
     <div
       class="container min-vh-100 d-flex justify-content-center align-items-center"
     >
       <div
-        class="card bg-black text-white p-3 mt-2 shadow"
+        class="card text-white p-3 mt-2"
         style="width: 100%;  max-width: 500px"
       >
         <div class="text-center mb-4">
+          <div class="d-flex justify-content-center align-items-center">
           <i
-            class="bi bi-person-plus-fill text-primary"
+            class="bi bi-person-plus-fill logo"
             style="font-size: 25px"
           ></i>
-
-          <h3 class="mt-2">Create Admin Account</h3>
+           </div>
+          <h3 class="mt-2 text-dark">Create Admin Account</h3>
           <p class="text-secondary">Enter your admin details</p>
         </div>
 
@@ -38,7 +66,7 @@
           {% csrf_token %}
 
           <div class="mb-3">
-            <label class="form-label">Admin Name</label>
+            <label class="form-label text-dark">Admin Name</label>
             <input
               type="text"
               name="admin_name"
@@ -48,7 +76,7 @@
             />
           </div>
           <div class="mb-3">
-            <label class="form-label">Email</label>
+            <label class="form-label text-dark">Email</label>
             <input
               type="email"
               name="email"
@@ -58,7 +86,7 @@
             />
           </div>
 
-          <div class="mb-3">
+          <div class="mb-3 text-dark">
             <label class="form-label">Username</label>
             <input
               type="text"
@@ -70,7 +98,7 @@
           </div>
 
           <div class="mb-3">
-            <label class="form-label">Password</label>
+            <label class="form-label text-dark">Password</label>
             <input
               type="password"
               name="password"
@@ -80,16 +108,16 @@
             />
           </div>
 
-          <button type="submit" class="btn btn-primary w-100">
+          <button type="submit" class="btn btn-login w-100">
             Create Account
           </button>
 
           <div class="text-center mt-3">
             <a
               href="{% url 'admin_login' %}"
-              class="text-info text-decoration-none"
+              class="text-secondary text-decoration-none"
             >
-              Already have an account? Login
+              Already have an account?<span class="text-orange"> Login</span>
             </a>
           </div>
         </form>

@@ -12,6 +12,11 @@
     border-radius: 15px;
     overflow: hidden;
 }
+@media (max-width:576px){
+    .employee-bg-card{
+        padding: 10px;
+    }
+}
 .style-font{
     font-style: italic;
 }
@@ -183,7 +188,12 @@
     color: #d94f21;
     border-left: skyblue;
 }
-
+@media (max-width:576px) {
+    .task-priority.high{
+        padding: 0px 10px;
+    }
+    
+}
 .task-priority.medium {
     background-color: #fff0c2;
      border-radius: 10px;
@@ -199,6 +209,12 @@
     padding:10px 30px;
     color: #21834e;
     border-left: red;
+}
+@media (max-width:576px) {
+    .task-priority.low{
+        padding: 0px 10px;
+    }
+    
 }
 .assigned-task-table thead th {
     background-color: #f8cbbb !important;
@@ -590,7 +606,7 @@ small{
         font-size: 10px;
     }
     .clock-check-time small{
-        font-size: 10px;
+        font-size: 8px;
     }
     .timer .clock-box{
         padding: 10px;
@@ -749,14 +765,14 @@ small{
     object-position: center;
     display: block;
 }
-/* .employee-time-card .profile-details-card{
+ /* .employee-time-card .profile-details-card{
     height: 60vh ;
-}
-@media (max-width:576px) {
-    .employee-time-card .profile-details-card{
-    height: 45vh ;
-}
 } */
+/* @media (max-width:375px) {
+    .employee-time-card{
+    padding: 15px;
+}
+}  */
 .profile-details-card{
     background-color: hsl(13, 86%, 81%,0.1);
 

@@ -27,6 +27,7 @@
         justify-content: center;
         padding: 20px;
         color: black;
+        
       }
       .login-container {
         width: 950px;
@@ -258,6 +259,9 @@
          <button type="submit" class="btn btn-login mt-3 w-100">
             Login <i class="bi bi-arrow-right ms-2"></i>
           </button>
+            <div class="d-flex gap-2 justify-content-center mt-1">
+          <span class="text-dark">Don't have an account?</span> <span><a class="logo-color" href="{% url 'create_admin' %}">Create admin</a> </span>
+          </div>
         </form>
       </div>
     </div>

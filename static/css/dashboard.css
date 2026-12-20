@@ -156,7 +156,14 @@
     width: 80%;
 }
 
-
+.ems-logo{
+    font-size: 30px;
+}
+@media (max-width:576px){
+  .ems-logo{
+    font-size: 50px;
+  }
+}
 .profile {
     height: 50px;
     width: 50px;
@@ -752,6 +759,11 @@ table thead th {
         width: 100%;
         min-width: 0;
         padding: 0;
+    }
+}
+@media (max-width:576px){
+    .dashboard-container{
+        padding: 20px;
     }
 }
 @media (max-width:576px){

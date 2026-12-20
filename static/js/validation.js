@@ -8,7 +8,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Validation patterns
     const patterns = {
         name: /^[A-Za-z]+(?:[A-Za-z .'-]*[A-Za-z])?$/,
         phone: /^[6-9][0-9]{9}$/,
@@ -16,7 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
         username: /^[A-Za-z0-9_]{5,}$/
     };
 
-    // Show error message below input
     function showError(input, message) {
 
         input.classList.add("is-invalid");
@@ -32,7 +30,6 @@ document.addEventListener("DOMContentLoaded", function () {
         error.textContent = message;
     }
 
-    // Remove error message
     function clearError(input) {
 
         input.classList.remove("is-invalid");
@@ -44,7 +41,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Validate individual field
     function validateField(input) {
 
         if (!input) return true;
@@ -126,7 +122,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return true;
     }
 
-    // Fields to validate
     const fields = [
         "id_name",
         "id_email",
@@ -142,14 +137,12 @@ document.addEventListener("DOMContentLoaded", function () {
         .map(id => document.getElementById(id))
         .filter(input => input !== null);
 
-    // Validate when user leaves input
     inputs.forEach(input => {
 
         input.addEventListener("blur", function () {
             validateField(input);
         });
 
-        // Remove error when user corrects input
         input.addEventListener("input", function () {
             validateField(input);
         });
@@ -159,7 +152,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Validate on form submit
     form.addEventListener("submit", function (event) {
 
         let isValid = true;
@@ -170,7 +162,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // Check joining date after DOB
         const dob = document.getElementById("id_dob");
         const joiningDate = document.getElementById("id_joiningDate");
 
